@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOP ACC GAME - Mua Acc & Menu Giá Rẻ</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f7f8fc; color: #1e293b; }
+
+  header {
+    background: #fff; display: flex; align-items: center; justify-content: space-between;
+    padding: 0.8rem 5%; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .header-left { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .logo {
+    display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.15rem;
+    background: linear-gradient(90deg, #facc15, #22c55e, #ef4444);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer;
+  }
+  .logo-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.1rem; font-weight: 800; -webkit-text-fill-color: #fff;
+  }
+  nav { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: #475569; font-size: 0.92rem; font-weight: 500; cursor: pointer; }
+  nav a:hover { color: #7c3aed; }
+  .header-right { display: flex; align-items: center; gap: 0.8rem; }
+  .login-link { color: #475569; font-weight: 500; font-size: 0.92rem; cursor: pointer; }
+  .btn-register {
+    background: #7c3aed; color: #fff; padding: 0.5rem 1.2rem; border-radius: 8px;
+    font-weight: 600; font-size: 0.88rem; cursor: pointer; border: none;
+  }
+  .btn-register:hover { background: #6d28d9; }
+  .user-box { font-size: 0.88rem; color: #16a34a; font-weight: 600; }
+  .balance-box { font-size: 0.85rem; background: #ede9fe; color: #6d28d9; padding: 0.3rem 0.7rem; border-radius: 8px; font-weight: 700; }
+
+  main { max-width: 1150px; margin: 0 auto; padding: 2.5rem 5%; }
+  .section-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.6rem; }
+  .section-desc { color: #64748b; font-size: 0.95rem; max-width: 620px; margin-bottom: 2rem; line-height: 1.6; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); gap: 1.3rem; }
+  .card {
+    border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+    color: #fff; box-shadow: 0 6px 20px rgba(124,58,237,0.25);
+    transition: transform 0.2s; display: flex; flex-direction: column; cursor: pointer;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card-banner { position: relative; height: 150px; background-size: cover; background-position: center; background-color: #3b0764; }
+  .card-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(124,58,237,0.85)); }
+  .badge {
+    position: absolute; bottom: 10px; left: 12px; z-index: 2;
+    background: rgba(255,255,255,0.25); backdrop-filter: blur(4px);
+    color: #fff; font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 6px;
+  }
+  .card-body { padding: 0.9rem 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+  .card-title { font-size: 1rem; font-weight: 700; }
+  .card-desc { font-size: 0.8rem; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-price { margin-top: 0.3rem; font-size: 1.2rem; font-weight: 800; }
+  .card-price span { font-size: 0.8rem; font-weight: 400; opacity: 0.85; }
+  .card-rented { font-size: 0.75rem; opacity: 0.9; margin-bottom: 0.5rem; }
+  .btn-buy {
+    margin-top: auto; background: #fff; color: #6d28d9; border: none; border-radius: 8px;
+    padding: 0.55rem 0.9rem; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  }
+  .btn-buy:hover { background: #ede9fe; }
+
+  .acc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; }
+  .acc-item {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.9rem;
+    display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .acc-item:hover { border-color: #7c3aed; }
+  .acc-item h4 { font-size: 0.95rem; }
+  .acc-item .acc-desc { font-size: 0.8rem; color: #64748b; }
+  .acc-item .acc-price { font-size: 1.05rem; font-weight: 800; color: #7c3aed; }
+  .acc-item .btn-buy { background: #7c3aed; color: #fff; margin-top: 0.3rem; }
+  .back-btn {
+    background: #f1f5f9; color: #475569; border: none; border-radius: 8px;
+    padding: 0.45rem 0.9rem; font-weight: 600; cursor: pointer; margin-bottom: 1rem; font-size: 0.85rem;
+  }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(3px);
+    display: none; align-items: center; justify-content: center; z-index: 500; padding: 1rem;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; width: 100%; max-width: 420px;
+    padding: 1.6rem 1.4rem; box-shadow: 0 20px 50px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto;
+  }
+  .modal h2 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+  .modal p.sub { font-size: 0.82rem; color: #64748b; margin-bottom: 1rem; }
+  .modal label { display: block; font-size: 0.78rem; font-weight: 600; color: #475569; margin: 0.7rem 0 0.25rem; }
+  .modal input, .modal select {
+    width: 100%; padding: 0.6rem 0.75rem; border: 1.5px solid #e2e8f0; border-radius: 9px;
+    font-size: 0.88rem; font-family: inherit;
+  }
+  .modal input:focus, .modal select:focus { outline: none; border-color: #7c3aed; }
+  .modal-actions { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
+  .modal-actions button {
+    flex: 1; padding: 0.65rem; border-radius: 9px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: none;
+  }
+  .btn-cancel { background: #f1f5f9; color: #475569; }
+  .btn-submit { background: #7c3aed; color: #fff; }
+  .error { color: #dc2626; font-size: 0.8rem; margin-top: 0.5rem; display: none; }
+  .error.show { display: block; }
+
+  .qr-box { text-align: center; margin: 0.8rem 0; }
+  .qr-box img { width: 200px; height: 200px; border-radius: 10px; border: 1px solid #e2e8f0; }
+  .bank-info { background: #f8fafc; border-radius: 9px; padding: 0.8rem; font-size: 0.82rem; line-height: 1.8; }
+  .bank-info b { color: #7c3aed; }
+  .note-warn { font-size: 0.78rem; color: #b45309; background: #fef3c7; padding: 0.5rem 0.7rem; border-radius: 8px; margin-top: 0.7rem; }
+
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: #16a34a; color: #fff; padding: 0.7rem 1.2rem; border-radius: 9px;
+    font-weight: 600; font-size: 0.85rem; z-index: 600; opacity: 0; transition: all 0.3s; pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  .chat-btn {
+    position: fixed; bottom: 24px; right: 24px; width: 54px; height: 54px; border-radius: 50%;
+    background: #7c3aed; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(124,58,237,0.45); cursor: pointer; border: none; z-index: 200;
+  }
+  .chat-btn svg { width: 24px; height: 24px; fill: #fff; }
+  .chat-panel {
+    position: fixed; bottom: 90px; right: 24px; width: 290px; height: 360px; background: #fff;
+    border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,0.22);
+    display: none; flex-direction: column; overflow: hidden; z-index: 300;
+  }
+  .chat-panel.show { display: flex; }
+  .chat-head { background: #7c3aed; color: #fff; padding: 0.8rem; font-weight: 700; font-size: 0.9rem; }
+  .chat-body { flex: 1; padding: 0.8rem; overflow-y: auto; font-size: 0.82rem; background: #f8fafc; }
+  .chat-msg { margin-bottom: 0.5rem; padding: 0.45rem 0.65rem; border-radius: 9px; max-width: 85%; }
+  .chat-msg.bot { background: #ede9fe; color: #4c1d95; }
+  .chat-msg.me { background: #7c3aed; color: #fff; margin-left: auto; }
+  .chat-input { display: flex; border-top: 1px solid #e2e8f0; padding: 0.45rem; }
+  .chat-input input { flex: 1; border: none; padding: 0.45rem; font-size: 0.82rem; }
+  .chat-input button { background: #7c3aed; color: #fff; border: none; border-radius: 7px; padding: 0.45rem 0.8rem; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
+
+  .hidden { display: none !important; }
+  .order-row { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.8rem; margin-bottom: 0.6rem; font-size: 0.82rem; }
+  .btn-approve { background: #16a34a; color: #fff; border: none; border-radius: 6px; padding: 0.3rem 0.6rem; font-size: 0.75rem; cursor: pointer; margin-right: 0.3rem; }
+  .btn-delete { background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 0.3rem 0.6rem; font-size: 0.75rem; cursor: pointer; }
+
+  @media (max-width: 768px) {
+    nav { gap: 0.9rem; } nav a { font-size: 0.8rem; }
+    .section-title { font-size: 1.3rem; }
+    .cards { grid-template-columns: 1fr; justify-items: center; }
+    .card { width: 100%; max-width: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <a class="logo" onclick="goHome()">
+      <span class="logo-icon">S</span> SHOP ACC GAME
+    </a>
+    <nav>
+      <a onclick="goHome()">Tài khoản game</a>
+      <a onclick="openRecharge('nap-tien')">Nạp tiền</a>
+      <a onclick="openRecharge('nap-the')">Nạp thẻ</a>
+      <a onclick="showToast('CSKH sẽ liên hệ bạn sớm!')">CSKH</a>
+      <a onclick="openCategory('mua-menu-ff')">Mua Menu Free Fire</a>
+      <a onclick="openCategory('mua-menu-blox')">Mua Menu Blox Fruits</a>
+      <a onclick="openAdmin()" style="font-size:0.72rem;color:#94a3b8;">Quản trị</a>
+    </nav>
+  </div>
+  <div class="header-right" id="headerRight"></div>
+</header>
+
+<main>
+  <div id="homeView">
+    <h1 class="section-title">Kho Acc Đa Dạng Giá Hời</h1>
+    <p class="section-desc">Chọn một gian để xem acc. <b>Mua acc</b> — nhận thông tin ngay sau khi thanh toán. Nạp tiền vào ví để mua nhanh hơn.</p>
+    <div class="cards" id="categoryCards"></div>
+  </div>
+
+  <div id="categoryView" class="hidden">
+    <button class="back-btn" onclick="goHome()">← Quay lại</button>
+    <h1 class="section-title" id="catTitle"></h1>
+    <p class="section-desc" id="catDesc"></p>
+    <div class="acc-list" id="accList"></div>
+  </div>
+
+  <div id="adminView" class="hidden">
+    <button class="back-btn" onclick="goHome()">← Quay lại</button>
+    <h1 class="section-title">Quản trị</h1>
+    <p class="section-desc">Duyệt đơn mua acc và đơn nạp tiền. Sau khi duyệt, tiền/acc được cộng cho khách.</p>
+    <div id="adminList"></div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
+<div class="toast" id="toast"></div>
+
+<button class="chat-btn" onclick="toggleChat()">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">💬 CSKH SHOP ACC GAME</div>
+  <div class="chat-body" id="chatBody"><div class="chat-msg bot">Xin chào! Bạn cần hỗ trợ gì ạ?</div></div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Nhập tin nhắn..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">Gửi</button>
+  </div>
+</div>
+
+<script>
+/* ================== CẤU HÌNH ================== */
+const BANK = {
+  bankId: 'vietcombank',
+  accountNo: '0123456789',
+  accountName: 'NGUYEN VAN A'
+};
+const ADMIN_PASS = '123456';
+
+/* ================== SẢN PHẨM ================== */
+/* Đã bỏ bớt 5 ảnh — chỉ còn 1 ảnh banner cho mỗi danh mục */
+/* 5 acc FF mỗi acc 300.000đ (lấy tinh thần từ shopbacgau.me) */
+const CATEGORIES = [
+  {
+    id: 'acc-ff',
+    name: 'Acc FreeFire',
+    badge: 'Mua Acc',
+    desc: '5 acc FreeFire cao cấp, mỗi acc 300.000đ.',
+    priceFrom: 300000,
+    sold: 1520,
+    image: 'https://picsum.photos/600/300?random=2',
+    accounts: [
+      { id: 'ff1', name: 'Acc FF #1 - Full Skin Súng', desc: 'Nhiều skin súng hiếm, rank Kim Cương', price: 300000 },
+      { id: 'ff2', name: 'Acc FF #2 - Nhân Vật Mới', desc: 'Đầy đủ nhân vật, rank Bạch Kim', price: 300000 },
+      { id: 'ff3', name: 'Acc FF #3 - Skin Sát Thủ', desc: 'Skin sát thủ + thú cưng', price: 300000 },
+      { id: 'ff4', name: 'Acc FF #4 - Rank Cao', desc: 'Rank Tinh Anh, nhiều vật phẩm', price: 300000 },
+      { id: 'ff5', name: 'Acc FF #5 - Acc VIP', desc: 'Acc VIP nhiều skin, đầy đủ chức năng', price: 300000 }
+    ]
+  },
+  {
+    id: 'mua-menu-ff',
+    name: 'Mua Menu Free Fire',
+    badge: 'Mua Menu',
+    desc: 'Menu Free Fire giá rẻ, an toàn.',
+    priceFrom: 150000,
+    sold: 1234,
+    image: 'https://picsum.photos/600/300?random=3',
+    accounts: [
+      { id: 'mff1', name: 'Menu FF 1 Tháng', desc: 'Bản 1 tháng, full chức năng', price: 150000 },
+      { id: 'mff2', name: 'Menu FF Vĩnh Viễn', desc: 'Mua 1 lần dùng mãi mãi', price: 350000 }
+    ]
+  },
+  {
+    id: 'mua-menu-blox',
+    name: 'Mua Menu Blox Fruits',
+    badge: 'Mua Menu',
+    desc: 'Menu Blox Fruits auto farm, teleport, fruit...',
+    priceFrom: 100000,
+    sold: 980,
+    image: 'https://picsum.photos/600/300?random=4',
+    accounts: [
+      { id: 'mbf1', name: 'Menu Blox 1 Tháng', desc: 'Auto farm, teleport, fruit', price: 100000 },
+      { id: 'mbf2', name: 'Menu Blox Vĩnh Viễn', desc: 'Bản vĩnh viễn, cập nhật liên tục', price: 250000 }
+    ]
+  }
+];
+
+/* ================== LƯU TRỮ ================== */
+const USERS_KEY = 'shop_acc_users';
+const CURRENT_KEY = 'shop_acc_current';
+const ORDERS_KEY = 'shop_acc_orders';
+function getUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); }
+function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function getCurrent() { return localStorage.getItem(CURRENT_KEY); }
+function getOrders() { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); }
+function saveOrders(o) { localStorage.setItem(ORDERS_KEY, JSON.stringify(o)); }
+
+/* ================== HIỂN THỊ ================== */
+function renderCategories() {
+  document.getElementById('categoryCards').innerHTML = CATEGORIES.map(c => `
+    <div class="card" onclick="openCategory('${c.id}')">
+      <div class="card-banner" style="background-image:url('${c.image}')">
+        <span class="badge">${c.badge}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${c.name}</div>
+        <div class="card-desc">${c.desc}</div>
+        <div class="card-price"><span>Từ</span> ${c.priceFrom.toLocaleString('vi-VN')} đ</div>
+        <div class="card-rented">Đã bán <b>${c.sold.toLocaleString('vi-VN')}</b></div>
+        <button class="btn-buy" onclick="event.stopPropagation(); openCategory('${c.id}')">Xem acc</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openCategory(id) {
+  const cat = CATEGORIES.find(c => c.id === id);
+  if (!cat) return;
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('adminView').classList.add('hidden');
+  document.getElementById('categoryView').classList.remove('hidden');
+  document.getElementById('catTitle').textContent = cat.name;
+  document.getElementById('catDesc').textContent = 'Chọn acc bên dưới để mua.';
+  document.getElementById('accList').innerHTML = cat.accounts.map(a => `
+    <div class="acc-item">
+      <h4>${a.name}</h4>
+      <div class="acc-desc">${a.desc}</div>
+      <div class="acc-price">${a.price.toLocaleString('vi-VN')} đ</div>
+      <button class="btn-buy" onclick="openBuyModal('${a.name}', ${a.price})">Mua ngay</button>
+    </div>
+  `).join('');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goHome() {
+  document.getElementById('categoryView').classList.add('hidden');
+  document.getElementById('adminView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================== MODAL ================== */
+function openModal(type, data) {
+  const overlay = document.getElementById('modalOverlay');
+  const content = document.getElementById('modalContent');
+  overlay.classList.add('show');
+  if (type === 'login') content.innerHTML = loginForm();
+  else if (type === 'register') content.innerHTML = registerForm();
+  else if (type === 'buy') content.innerHTML = buyForm(data.name, data.price);
+  else if (type === 'pay') content.innerHTML = payForm(data.name, data.price, data.orderId);
+  else if (type === 'recharge') content.innerHTML = rechargeForm(data.method);
+  else if (type === 'adminLogin') content.innerHTML = adminLoginForm();
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
+
+/* ================== ĐĂNG KÝ / ĐĂNG NHẬP (KHÔNG CẦN EMAIL/SĐT) ================== */
+function loginForm() {
+  return `<h2>Đăng nhập</h2><p class="sub">Nhập tên đăng nhập và mật khẩu.</p>
+  <label>Tên đăng nhập</label><input type="text" id="loginUser" placeholder="vd: nguyenvana">
+  <label>Mật khẩu</label><input type="password" id="loginPass" placeholder="••••••••">
+  <div class="error" id="loginError">Sai tên đăng nhập hoặc mật khẩu!</div>
+  <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Hủy</button>
+  <button class="btn-submit" onclick="doLogin()">Đăng nhập</button></div>`;
+}
+function doLogin() {
+  const user = document.getElementById('loginUser').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value;
+  const users = getUsers();
+  if (users[user] && users[user].pass === pass) {
+    localStorage.setItem(CURRENT_KEY, user);
+    closeModal(); updateHeaderUser(); showToast('Đăng nhập thành công!');
+  } else document.getElementById('loginError').classList.add('show');
+}
+function registerForm() {
+  return `<h2>Đăng ký</h2><p class="sub">Chỉ cần tên đăng nhập + mật khẩu, không cần email/SĐT.</p>
+  <label>Tên đăng nhập</label><input type="text" id="regUser" placeholder="vd: nguyenvana">
+  <label>Mật khẩu</label><input type="password" id="regPass" placeholder="Ít nhất 4 ký tự">
+  <div class="error" id="regError">Tên đăng nhập đã tồn tại hoặc mật khẩu quá ngắn!</div>
+  <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Hủy</button>
+  <button class="btn-submit" onclick="doRegister()">Đăng ký</button></div>`;
+}
+function doRegister() {
+  const user = document.getElementById('regUser').value.trim().toLowerCase();
+  const pass = document.getElementById('regPass').value;
+  if (!user || pass.length < 4) { document.getElementById('regError').classList.add('show'); return; }
+  const users = getUsers();
+  if (users[user]) { document.getElementById('regError').classList.add('show'); return; }
+  users[user] = { pass, balance: 0 }; saveUsers(users);
+  localStorage.setItem(CURRENT_KEY, user);
+  closeModal(); updateHeaderUser(); showToast('Đăng ký thành công!');
+}
+function updateHeaderUser() {
+  const user = getCurrent();
+  const right = document.getElementById('headerRight');
+  if (user) {
+    const bal = getUsers()[user]?.balance || 0;
+    right.innerHTML = `
+      <span class="balance-box">💰 ${bal.toLocaleString('vi-VN')} đ</span>
+      <span class="user-box">👤 ${user}</span>
+      <button class="btn-register" onclick="doLogout()">Đăng xuất</button>`;
+  } else {
+    right.innerHTML = `<a class="login-link" onclick="openModal('login')">Đăng nhập</a>
+      <button class="btn-register" onclick="openModal('register')">Đăng ký</button>`;
+  }
+}
+function doLogout() { localStorage.removeItem(CURRENT_KEY); updateHeaderUser(); showToast('Đã đăng xuất.'); }
+
+/* ================== MUA HÀNG ================== */
+function openBuyModal(name, price) {
+  if (!getCurrent()) { showToast('Vui lòng đăng nhập trước!'); openModal('login'); return; }
+  openModal('buy', { name, price });
+}
+function buyForm(name, price) {
+  const user = getCurrent();
+  return `<h2>Xác nhận mua</h2><p class="sub">${name} — <b>${price.toLocaleString('vi-VN')} đ</b></p>
+  <label>Tên đăng nhập</label><input type="text" value="${user}" readonly>
+  <label>Ghi chú</label><input type="text" id="buyNote" placeholder="Yêu cầu thêm (nếu có)">
+  <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Hủy</button>
+  <button class="btn-submit" onclick="createOrder('${name}', ${price})">Tiếp tục thanh toán</button></div>`;
+}
+function createOrder(name, price) {
+  const note = document.getElementById('buyNote').value.trim();
+  const orderId = 'DH' + Date.now().toString().slice(-6);
+  window._pendingOrder = { orderId, type: 'buy', name, price, note, user: getCurrent() };
+  openModal('pay', { name, price, orderId });
+}
+function payForm(name, price, orderId) {
+  const qrUrl = `https://img.vietqr.io/image/${BANK.bankId}-${BANK.accountNo}-compact2.png?amount=${price}&addInfo=${orderId}&accountName=${encodeURIComponent(BANK.accountName)}`;
+  return `<h2>Thanh toán</h2><p class="sub">${name} — <b>${price.toLocaleString('vi-VN')} đ</b></p>
+  <div class="qr-box"><img src="${qrUrl}" alt="QR"></div>
+  <div class="bank-info">
+    Ngân hàng: <b>${BANK.bankId.toUpperCase()}</b><br>
+    Số TK: <b>${BANK.accountNo}</b><br>
+    Chủ TK: <b>${BANK.accountName}</b><br>
+    Số tiền: <b>${price.toLocaleString('vi-VN')} đ</b><br>
+    Nội dung: <b>${orderId}</b>
+  </div>
+  <div class="note-warn">⚠️ Chuyển khoản xong bấm nút bên dưới. Đơn sẽ được duyệt và gửi acc.</div>
+  <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Hủy</button>
+  <button class="btn-submit" onclick="confirmPaid()">Tôi đã chuyển khoản</button></div>`;
+}
+function confirmPaid() {
+  const o = window._pendingOrder;
+  const orders = getOrders();
+  orders.push({ ...o, status: 'pending', time: new Date().toLocaleString('vi-VN') });
+  saveOrders(orders);
+  closeModal();
+  showToast('Đã ghi nhận đơn ' + o.orderId + '. Chờ duyệt!');
+}
+
+/* ================== NẠP TIỀN / NẠP THẺ ================== */
+function openRecharge(method) {
+  if (!getCurrent()) { showToast('Vui lòng đăng nhập trước!'); openModal('login'); return; }
+  openModal('recharge', { method });
+}
+function rechargeForm(method) {
+  const isCard = method === 'nap-the';
+  return `<h2>${isCard ? 'Nạp thẻ' : 'Nạp tiền'}</h2>
+  <p class="sub">${isCard ? 'Nhập mã thẻ cào để nạp vào ví.' : 'Nhập số tiền muốn nạp vào ví.'}</p>
+  ${isCard ? `
+    <label>
